@@ -15,7 +15,7 @@ export const routes: Routes = [
   },
   {
     path: 'products/create',
-    component: ProductCreateComponent,   // 👈 ESTA ES LA QUE FALTA
+    component: ProductCreateComponent, 
   },
   {
     path: 'products/edit/:id',

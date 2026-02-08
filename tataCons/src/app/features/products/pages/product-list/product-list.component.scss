@@ -54,10 +54,9 @@
   background: white;
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  padding: 25px;           // la tabla ya maneja su padding interno
+  padding: 25px; 
   overflow: hidden;  
   
-  // para que no se “salga” el borde redondeado
 }
 
 .table-container {
@@ -154,8 +153,7 @@
     align-items: center;
     padding: 1rem 0;
     margin-top: 1rem;
-    background: white;   // refuerzo visual
-
+    background: white;  
   }
 
   .results-count {
