@@ -1,0 +1,14 @@
+<div *ngIf="visible" class="modal-overlay">
+  <div class="modal-content">
+    <p class="modal-message">{{ message }}</p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="cancel.emit()">
+        Cancelar
+      </button>
+      <button class="btn-confirm" (click)="confirm.emit()">
+        Confirmar
+      </button>
+    </div>
+  </div>
+</div>

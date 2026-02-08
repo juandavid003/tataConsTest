@@ -1,0 +1,104 @@
+<div class="page-center">
+<section class="product-form">
+  <h1>Formulario de Registro</h1>
+
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-row">
+      <div class="field">
+        <label>ID</label>
+        <input 
+          type="text" 
+          formControlName="id"
+          [class.error]="f['id'].touched && f['id'].invalid"
+        />
+        <small class="error-message" *ngIf="f['id'].touched && f['id'].errors?.['required']">
+          ID no válido!
+        </small>
+        <small class="error-message" *ngIf="f['id'].touched && f['id'].errors?.['minlength']">
+          ID no válido!
+        </small>
+        <small class="error-message" *ngIf="f['id'].touched && f['id'].errors?.['maxlength']">
+          ID no válido!
+        </small>
+        <small class="error-message" *ngIf="f['id'].touched && f['id'].errors?.['idExists']">
+          ID no válido!
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Nombre</label>
+        <input 
+          type="text" 
+          formControlName="name"
+          placeholder="Tarjeta Crédito"
+          [class.error]="f['name'].touched && f['name'].invalid"
+        />
+        <small class="error-message" *ngIf="f['name'].touched && f['name'].invalid">
+          Este campo es requerido!
+        </small>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Descripción</label>
+        <input 
+          type="text" 
+          formControlName="description"
+          [class.error]="f['description'].touched && f['description'].invalid"
+        />
+        <small class="error-message" *ngIf="f['description'].touched && f['description'].invalid">
+          Este campo es requerido!
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Logo</label>
+        <input 
+          type="text" 
+          formControlName="logo"
+          [class.error]="f['logo'].touched && f['logo'].invalid"
+        />
+        <small class="error-message" *ngIf="f['logo'].touched && f['logo'].invalid">
+          Este campo es requerido!
+        </small>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Fecha Liberación</label>
+        <input 
+          type="date" 
+          formControlName="date_release"
+          [class.error]="f['date_release'].touched && f['date_release'].invalid"
+        />
+        <small class="error-message" *ngIf="f['date_release'].touched && f['date_release'].invalid">
+          Este campo es requerido!
+        </small>
+      </div>
+
+      <div class="field">
+        <label class="disabled-label">Fecha Revisión</label>
+        <input 
+          type="date" 
+          formControlName="date_revision"
+          [disabled]="true"
+        />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-reset" (click)="reset()">
+        Reiniciar
+      </button>
+      <button type="submit" class="btn-submit" [disabled]="loading || form.invalid">
+        {{ loading ? 'Enviando...' : 'Enviar' }}
+      </button>
+    </div>
+
+    <p class="error-general" *ngIf="submitError">{{ submitError }}</p>
+  </form>
+  </section>
+</div>

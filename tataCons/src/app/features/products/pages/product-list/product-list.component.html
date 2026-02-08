@@ -1,0 +1,79 @@
+<section class="product-list">
+  <div class="header">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search..."
+      (input)="onSearchChange($any($event.target).value)"
+    />
+    <button class="btn-add" (click)="goToCreate()">
+      Agregar
+    </button>
+  </div>
+
+  <!-- Estados -->
+  <div *ngIf="loading" class="loading">Cargando productos...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+<div class="table-card">
+  <!-- Tabla -->
+  <div class="table-container" *ngIf="!loading && !errorMessage">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Logo</th>
+          <th>Nombre del producto</th>
+          <th>
+            Descripción
+            <span class="info-icon">ⓘ</span>
+          </th>
+          <th>
+            Fecha de liberación
+            <span class="info-icon">ⓘ</span>
+          </th>
+          <th>
+            Fecha de reestructuración
+            <span class="info-icon">ⓘ</span>
+          </th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of filtered; trackBy: trackById">
+          <td><div class="avatar">JG</div></td>
+          <td class="product-name">{{ product.name || 'Nombre del producto' }}</td>
+          <td class="description">{{ product.description || 'Descripción' }}</td>
+          <td class="date">{{ product.date_release || '01/01/2000' }}</td>
+          <td class="date">{{ product.date_revision || '01/01/2001' }}</td>
+          <td>
+            <app-product-menu
+              (edit)="goToEdit(product.id)"
+              (remove)="openDelete(product)"
+            ></app-product-menu>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="table-footer" *ngIf="!loading && !errorMessage">
+    <span class="results-count">{{ filtered.length }} Resultados</span>
+    <select class="results-select" (change)="onLimitChange($any($event.target).value)">
+      <option [value]="5" selected>5</option>
+      <option [value]="10">10</option>
+      <option [value]="20">20</option>
+    </select>
+  </div>
+</div>
+
+
+  <!-- Modal eliminar -->
+  <app-modal-confirm
+    [visible]="showDeleteModal"
+    title="Eliminar producto"
+    [message]="'¿Seguro que deseas eliminar ' + productToDelete?.name + '?'"
+    (cancel)="cancelDelete()"
+    (confirm)="confirmDelete()"
+  ></app-modal-confirm>
+</section>
